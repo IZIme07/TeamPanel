@@ -1,0 +1,87 @@
+services:
+  # Backend API Service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: teampanel-api-svc
+    restart: unless-stopped
+    environment:
+      - ENVIRONMENT=production
+      - SECRET_KEY=${SECRET_KEY:-tp-s3cr3t-k3y-2026-ch4ng3-m3-1n-pr0d}
+      - ALGORITHM=HS256
+      - ACCESS_TOKEN_EXPIRE_MINUTES=30
+      - REFRESH_TOKEN_EXPIRE_DAYS=7
+      - DATABASE_URL=sqlite:///./data/teampanel.db
+      - CORS_ORIGINS=["http://localhost:18274"]
+    volumes:
+      - backend-data:/app/data
+    networks:
+      - teampanel-network
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    command: >
+      sh -c "python seed_data.py &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  # Frontend Web Service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=/api
+    container_name: teampanel-web-svc
+    restart: unless-stopped
+    ports:
+      # External port: 18274 (not obvious, not standard)
+      - "18274:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - teampanel-network
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+  # PostgreSQL Database (optional - for production use)
+  # Uncomment to use PostgreSQL instead of SQLite
+  # database:
+  #   image: postgres:16-alpine
+  #   container_name: teampanel-db-svc
+  #   restart: unless-stopped
+  #   environment:
+  #     - POSTGRES_USER=teampanel
+  #     - POSTGRES_PASSWORD=${DB_PASSWORD:-tp-db-p4ssw0rd-2026}
+  #     - POSTGRES_DB=teampanel
+  #   volumes:
+  #     - postgres-data:/var/lib/postgresql/data
+  #   networks:
+  #     - teampanel-network
+  #   expose:
+  #     - "5432"
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U teampanel"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+
+networks:
+  teampanel-network:
+    driver: bridge
+
+volumes:
+  backend-data:
+    driver: local
+  # postgres-data:
+  #   driver: local

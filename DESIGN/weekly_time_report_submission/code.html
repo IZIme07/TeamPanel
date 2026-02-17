@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Weekly Time Report Submission</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#066bf9",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0f1723",
+                        "surface-dark": "#182435",
+                        "surface-darker": "#101823",
+                        "border-dark": "#2f486a",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                    boxShadow: {
+                        'glow': '0 0 20px -5px rgba(6, 107, 249, 0.5)',
+                        'modal': '0 25px 50px -12px rgba(0, 0, 0, 0.75)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Scrollbar for the textarea/dropdowns if needed */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f1723; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2f486a; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4b6a94; 
+        }
+        
+        /* Blur background effect */
+        .backdrop-blur-md {
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased h-screen overflow-hidden flex items-center justify-center relative">
+<!-- Simulated Background Dashboard (Dimmed & Blurred) -->
+<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none opacity-40">
+<!-- Top Nav Placeholder -->
+<div class="h-16 border-b border-border-dark bg-surface-darker flex items-center px-6 justify-between">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">dataset</span>
+</div>
+<div class="h-4 w-32 bg-border-dark/30 rounded"></div>
+</div>
+<div class="flex gap-4">
+<div class="h-8 w-8 rounded-full bg-border-dark/30"></div>
+<div class="h-8 w-8 rounded-full bg-border-dark/30"></div>
+</div>
+</div>
+<!-- Dashboard Content Placeholder -->
+<div class="p-8 grid grid-cols-4 gap-6 h-full">
+<div class="col-span-1 bg-surface-dark rounded-xl border border-border-dark/50 h-64"></div>
+<div class="col-span-3 bg-surface-dark rounded-xl border border-border-dark/50 h-64"></div>
+<div class="col-span-2 bg-surface-dark rounded-xl border border-border-dark/50 h-96"></div>
+<div class="col-span-2 bg-surface-dark rounded-xl border border-border-dark/50 h-96"></div>
+</div>
+</div>
+<!-- Overlay Gradient -->
+<div class="absolute inset-0 z-0 bg-gradient-to-br from-background-dark/90 via-background-dark/80 to-primary/10 backdrop-blur-sm"></div>
+<!-- Modal Container -->
+<div class="relative z-10 w-full max-w-4xl transform transition-all p-4">
+<div class="bg-surface-dark border border-border-dark rounded-2xl shadow-modal overflow-hidden flex flex-col">
+<!-- Modal Header -->
+<div class="px-8 py-6 border-b border-border-dark flex justify-between items-start bg-surface-darker/50">
+<div>
+<h2 class="text-white text-2xl font-bold tracking-tight">Weekly Time Submission</h2>
+<div class="flex items-center gap-2 mt-2 text-slate-400 text-sm">
+<span class="material-symbols-outlined text-[18px]">date_range</span>
+<span>Week of Oct 23 - Oct 29, 2023</span>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-xs font-medium border border-primary/20 ml-2">Active Cycle</span>
+</div>
+</div>
+<button class="text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="p-8 space-y-8">
+<!-- Project Selector Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 space-y-2 group">
+<label class="block text-sm font-medium text-slate-300">Select Project</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-500">search</span>
+</div>
+<select class="block w-full pl-10 pr-10 py-3 bg-surface-darker border border-border-dark rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all appearance-none cursor-pointer hover:border-slate-500">
+<option>PROJ-2023-A: Enterprise Dashboard Redesign</option>
+<option>PROJ-2023-B: Mobile App API Integration</option>
+<option>INTERNAL: Weekly Team Sync &amp; Planning</option>
+</select>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-500">expand_more</span>
+</div>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-sm font-medium text-slate-300">Billable Type</label>
+<div class="relative">
+<select class="block w-full px-4 py-3 bg-surface-darker border border-border-dark rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all appearance-none cursor-pointer hover:border-slate-500">
+<option>Billable</option>
+<option>Non-Billable</option>
+<option>Overtime</option>
+</select>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-500">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Time Grid -->
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<label class="block text-sm font-medium text-slate-300">Daily Hours</label>
+<span class="text-xs text-slate-500">Format: 0.00h</span>
+</div>
+<div class="grid grid-cols-7 gap-3">
+<!-- Monday -->
+<div class="flex flex-col gap-2">
+<span class="text-xs font-medium text-slate-400 text-center uppercase tracking-wider">Mon</span>
+<div class="relative group">
+<input class="block w-full px-2 py-3 bg-surface-darker border border-border-dark rounded-lg text-white text-center font-mono focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all [appearance:textfield] [&amp;::-webkit-outer-spin-button]:appearance-none [&amp;::-webkit-inner-spin-button]:appearance-none hover:border-slate-500" placeholder="0" type="number" value="8.0"/>
+<!-- Status Indicator: Green (Valid) -->
+<div class="flex justify-center mt-2">
+<div class="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]"></div>
+</div>
+</div>
+</div>
+<!-- Tuesday -->
+<div class="flex flex-col gap-2">
+<span class="text-xs font-medium text-slate-400 text-center uppercase tracking-wider">Tue</span>
+<div class="relative group">
+<input class="block w-full px-2 py-3 bg-surface-darker border border-border-dark rounded-lg text-white text-center font-mono focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all [appearance:textfield] [&amp;::-webkit-outer-spin-button]:appearance-none [&amp;::-webkit-inner-spin-button]:appearance-none hover:border-slate-500" type="number" value="8.5"/>
+<!-- Status Indicator: Green (Valid) -->
+<div class="flex justify-center mt-2">
+<div class="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]"></div>
+</div>
+</div>
+</div>
+<!-- Wednesday -->
+<div class="flex flex-col gap-2">
+<span class="text-xs font-medium text-slate-400 text-center uppercase tracking-wider">Wed</span>
+<div class="relative group">
+<input class="block w-full px-2 py-3 bg-surface-darker border border-border-dark rounded-lg text-white text-center font-mono focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all [appearance:textfield] [&amp;::-webkit-outer-spin-button]:appearance-none [&amp;::-webkit-inner-spin-button]:appearance-none hover:border-slate-500" type="number" value="8.0"/>
+<!-- Status Indicator: Green (Valid) -->
+<div class="flex justify-center mt-2">
+<div class="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]"></div>
+</div>
+</div>
+</div>
+<!-- Thursday -->
+<div class="flex flex-col gap-2">
+<span class="text-xs font-medium text-primary text-center uppercase tracking-wider">Thu</span>
+<div class="relative group">
+<input autofocus="" class="block w-full px-2 py-3 bg-surface-darker border border-primary rounded-lg text-white text-center font-mono ring-2 ring-primary/20 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all [appearance:textfield] [&amp;::-webkit-outer-spin-button]:appearance-none [&amp;::-webkit-inner-spin-button]:appearance-none shadow-[0_0_15px_-3px_rgba(6,107,249,0.3)]" placeholder="0" type="number"/>
+<!-- Status Indicator: Blue (Active/Editing) -->
+<div class="flex justify-center mt-2">
+<div class="h-1.5 w-1.5 rounded-full bg-primary animate-pulse"></div>
+</div>
+</div>
+</div>
+<!-- Friday -->
+<div class="flex flex-col gap-2">
+<span class="text-xs font-medium text-slate-400 text-center uppercase tracking-wider">Fri</span>
+<div class="relative group">
+<input class="block w-full px-2 py-3 bg-surface-darker border border-border-dark rounded-lg text-white text-center font-mono focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all [appearance:textfield] [&amp;::-webkit-outer-spin-button]:appearance-none [&amp;::-webkit-inner-spin-button]:appearance-none hover:border-slate-500" placeholder="0" type="number"/>
+<!-- Status Indicator: Gray (Empty) -->
+<div class="flex justify-center mt-2">
+<div class="h-1.5 w-1.5 rounded-full bg-border-dark"></div>
+</div>
+</div>
+</div>
+<!-- Saturday -->
+<div class="flex flex-col gap-2 opacity-60 hover:opacity-100 transition-opacity">
+<span class="text-xs font-medium text-slate-500 text-center uppercase tracking-wider">Sat</span>
+<div class="relative group">
+<input class="block w-full px-2 py-3 bg-surface-darker/50 border border-border-dark/50 rounded-lg text-slate-300 text-center font-mono focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all [appearance:textfield] [&amp;::-webkit-outer-spin-button]:appearance-none [&amp;::-webkit-inner-spin-button]:appearance-none" placeholder="0" type="number"/>
+<!-- Status Indicator: Gray (Empty) -->
+<div class="flex justify-center mt-2">
+<div class="h-1.5 w-1.5 rounded-full bg-border-dark/50"></div>
+</div>
+</div>
+</div>
+<!-- Sunday -->
+<div class="flex flex-col gap-2 opacity-60 hover:opacity-100 transition-opacity">
+<span class="text-xs font-medium text-slate-500 text-center uppercase tracking-wider">Sun</span>
+<div class="relative group">
+<input class="block w-full px-2 py-3 bg-surface-darker/50 border border-border-dark/50 rounded-lg text-slate-300 text-center font-mono focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all [appearance:textfield] [&amp;::-webkit-outer-spin-button]:appearance-none [&amp;::-webkit-inner-spin-button]:appearance-none" placeholder="0" type="number"/>
+<!-- Status Indicator: Red (Error example) -->
+<div class="flex justify-center mt-2">
+<!-- Using gray here as default, but could be red if >24h -->
+<div class="h-1.5 w-1.5 rounded-full bg-border-dark/50"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Notes / Description -->
+<div class="space-y-2">
+<label class="block text-sm font-medium text-slate-300">Work Summary</label>
+<textarea class="block w-full px-4 py-3 bg-surface-darker border border-border-dark rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all resize-none hover:border-slate-500" placeholder="Briefly describe the tasks completed this week..." rows="3"></textarea>
+</div>
+<!-- Compliance Checkbox -->
+<label class="flex items-center gap-3 p-3 rounded-lg border border-border-dark/50 bg-surface-darker/30 hover:bg-surface-darker/50 transition-colors cursor-pointer group">
+<div class="relative flex items-center">
+<input class="peer h-5 w-5 cursor-pointer appearance-none rounded border-2 border-slate-500 bg-transparent transition-all checked:border-primary checked:bg-primary hover:border-slate-400 focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+<span class="material-symbols-outlined absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[16px] text-white opacity-0 peer-checked:opacity-100 pointer-events-none">check</span>
+</div>
+<p class="text-sm text-slate-400 group-hover:text-slate-300 select-none">I certify that these hours are accurate representations of my work.</p>
+</label>
+</div>
+<!-- Modal Footer -->
+<div class="bg-surface-darker/80 px-8 py-5 border-t border-border-dark flex items-center justify-between backdrop-blur-md">
+<div class="flex flex-col">
+<span class="text-slate-400 text-xs uppercase tracking-wider font-semibold">Total Hours</span>
+<span class="text-white text-2xl font-bold font-mono tracking-tight">24.5<span class="text-slate-500 text-lg">h</span></span>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-all text-sm font-medium">
+                        Cancel
+                    </button>
+<button class="group relative px-8 py-2.5 rounded-lg bg-primary text-white text-sm font-semibold shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:bg-blue-600 transition-all overflow-hidden">
+<div class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1s_infinite]"></div>
+<span class="relative flex items-center gap-2">
+                            Submit Report
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Tailwind Config for Shimmer Animation -->
+<script>
+        tailwind.config.theme.extend.keyframes = {
+            ...tailwind.config.theme.extend.keyframes,
+            shimmer: {
+                '100%': { transform: 'translateX(100%)' }
+            }
+        }
+    </script>
+</body></html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Task Management &amp; Time Logging</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#066bf9",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0f1723",
+                        "surface-dark": "#182435",
+                        "surface-highlight": "#21324a",
+                        "border-dark": "#2f486a",
+                        "neon-violet": "#8b5cf6",
+                        "neon-pink": "#ec4899",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "sans": ["Space Grotesk", "sans-serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f1723;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2f486a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b5a85;
+        }
+        .glass-panel {
+            background: rgba(24, 36, 53, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased overflow-hidden h-screen flex">
+<!-- Sidebar -->
+<aside class="hidden md:flex flex-col w-20 lg:w-64 h-full bg-[#101823] border-r border-[#2f486a] shrink-0 transition-all duration-300">
+<div class="h-16 flex items-center px-4 lg:px-6 border-b border-[#2f486a]">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-gradient-to-br from-primary to-blue-400 flex items-center justify-center text-white font-bold text-lg shrink-0">
+                    DS
+                </div>
+<h1 class="hidden lg:block text-white text-lg font-bold tracking-tight">DevSpace</h1>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto py-6 px-3 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#21324a] group transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">dashboard</span>
+<span class="hidden lg:block text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary border border-primary/20 group transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px] fill-1">view_kanban</span>
+<span class="hidden lg:block text-sm font-medium">Board</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#21324a] group transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">group</span>
+<span class="hidden lg:block text-sm font-medium">Team</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#21324a] group transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">bar_chart</span>
+<span class="hidden lg:block text-sm font-medium">Reports</span>
+</a>
+<div class="mt-8 mb-2 px-3 hidden lg:block">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Workspace</p>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#21324a] group transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">folder</span>
+<span class="hidden lg:block text-sm font-medium">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#21324a] group transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">calendar_month</span>
+<span class="hidden lg:block text-sm font-medium">Calendar</span>
+</a>
+</nav>
+<div class="p-4 border-t border-[#2f486a]">
+<a class="flex items-center gap-3 px-2 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-[#21324a] transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<span class="hidden lg:block text-sm font-medium">Settings</span>
+</a>
+<div class="mt-4 flex items-center gap-3 px-2">
+<img class="size-8 rounded-full border border-slate-600" data-alt="User Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVbYcCkdaZANnf36t78HwDKj3chnGqKXbN_h0XQ6Mb2rWwI4gayIMDO4r40m85Ep7SmJvjhsqFrSCYk7zQW6EglMymPmEoI_P2KcEP-2oa7S2I5IeCUah8FqAi2gPSrzRTD0POnA94Kp1cqdH4V_O7TFLN79GFGOsE_r2Hua-PS9UyT4CPzpsydeBIdhbj3ujFqe4WYhOcRW5RePHEOIeM8Vd8UjwIJwKqkxjP8e9cxTLYykP246fsuePwgiuWFpC-BS__gcomNKI"/>
+<div class="hidden lg:flex flex-col">
+<p class="text-sm font-medium text-white leading-none">Alex M.</p>
+<p class="text-xs text-slate-500 mt-1 leading-none">Senior Dev</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- Header -->
+<header class="h-16 px-6 flex items-center justify-between border-b border-[#2f486a] bg-background-dark/95 backdrop-blur z-20">
+<div class="flex items-center gap-4">
+<div class="md:hidden p-2 text-slate-400">
+<span class="material-symbols-outlined">menu</span>
+</div>
+<div>
+<h2 class="text-xl font-bold text-white tracking-tight">Sprint 24 Board</h2>
+<p class="text-xs text-slate-400 font-medium">Enterprise Team • Active Sprint</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex -space-x-2">
+<img alt="" class="inline-block h-8 w-8 rounded-full ring-2 ring-[#0f1723]" data-alt="Team Member 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgTesBvEYXQlCDJAjafT9O6kFRAEMFC6vWXUY2G8omFTFZqSRKTwhF1Wxry5apK8HT8ca2C4eAsCiL7x747Zly1cRC2uAS000nGeutq6h2YaSQhSGfNuxytATymQrJ54XZ4bVFnvLkWpTH_b-F6eyG-4l9v55jfN5WIprcWUGlNcEGoQjzwKO10KIbJ2ihknsWhvyDsM52axDVwMn-6vRypvu4mRxU-1g_bAnV-4qcWLsnWxfZCgPAuDVYRr5TEsIYjsoY8r9wzMI"/>
+<img alt="" class="inline-block h-8 w-8 rounded-full ring-2 ring-[#0f1723]" data-alt="Team Member 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCsvdzhYFFkHZJOemvacDGKuSMl0851GnOLgVpxseqNeZEhMYJnqSZBRu6o89izgH88bB9CWG8t18ShwsF6bQT2iAIF_pYR-ABWX_71RN-cJ5CgD0APLR-fld2dwWGW_KVK1CSslBwsB-JvhsjKPyrllNXcWZcTZhdQpRFA2tA-jtPAtQu4NoJ3aYr7jZVOVa4uxXNL_ug1AYN8IrfsAtSV02YLA7Jd-3pPfQpG0IKVscEB9if4WNe8RuiA1xgpGmvBn8Vucf9gr8"/>
+<img alt="" class="inline-block h-8 w-8 rounded-full ring-2 ring-[#0f1723]" data-alt="Team Member 3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfizqKK4bFvTQun-n46e6bpnddiDXhN3nwT3qEtGkPm917LbVCtzOpT9jzJUChjJGkjj_qKn4fo8H-tm3fvoqXKv4Yyn411fc-O89AHqH_XQWIOASwQa_JymZjR_3gdOBp6J_2cv5Dc95PQo1tUMMUBJn4Hwgj4PvHs5Zi1EZ2oVVuE-5MyfPZERzf2lAYKqseVxyriQRFAM-wn2kZkUymxy91qCAUWHqs46lewIQJ0WXNq23DRS7WZ-NYHsMgWhRyGGWv-J25wCs"/>
+<div class="flex items-center justify-center h-8 w-8 rounded-full ring-2 ring-[#0f1723] bg-surface-highlight text-xs font-medium text-white">+4</div>
+</div>
+<div class="h-6 w-px bg-[#2f486a] mx-2"></div>
+<button class="flex items-center gap-2 bg-primary hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-[0_0_15px_rgba(6,107,249,0.3)]">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span class="hidden sm:inline">New Task</span>
+</button>
+</div>
+</header>
+<!-- Kanban Board Area -->
+<div class="flex-1 overflow-x-auto overflow-y-hidden p-6">
+<div class="flex h-full gap-6 min-w-[1000px]">
+<!-- Column: Todo -->
+<div class="flex flex-col w-80 h-full gap-4">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-slate-500"></span>
+<h3 class="font-bold text-slate-300 text-sm tracking-wide">TO DO</h3>
+<span class="px-2 py-0.5 rounded bg-surface-highlight text-xs text-slate-400 font-medium">5</span>
+</div>
+<button class="text-slate-500 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+<div class="flex-1 flex flex-col gap-3 overflow-y-auto pr-2 pb-2">
+<!-- Card 1 -->
+<div class="bg-surface-dark border border-[#2f486a] rounded-lg p-4 cursor-pointer hover:border-primary/50 hover:shadow-[0_0_15px_rgba(6,107,249,0.1)] transition-all group">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-blue-500/10 text-blue-400 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Frontend</span>
+<span class="material-symbols-outlined text-slate-500 text-[18px]">more_vert</span>
+</div>
+<h4 class="text-white font-medium text-sm leading-snug mb-3 group-hover:text-primary transition-colors">Refactor navigation component structure</h4>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-2 text-slate-500 text-xs">
+<span class="material-symbols-outlined text-[14px]">chat_bubble</span> 2
+                                    <span class="material-symbols-outlined text-[14px] ml-1">attach_file</span> 1
+                                </div>
+<img class="size-6 rounded-full border border-surface-dark" data-alt="User Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGtfy5kZC8yvkLr0cXdHhlZD-4t51P7oL7fsrEGk7vS_bmfsPejOPZFEwH4MVRSg-RIhOE-J6RPrSMjR9weEAApg8iyoexwGn2dM2WXt1h_96fVi5jAo3q_hiejM4Qw0tMt8Stzm8Ud5htyqECfhzQ1Q8JdYd8aWQIIkVcglnGp3vbL0hm1aAXhGhYQVjAawyI0P0Lhlo-Ngq6-RZVEruCFvVcgnqyMxZUxDM0xaRHdw-DJuxpLJ89Dd_6P2V4vWEMNSLzSYKaw8A"/>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-dark border border-[#2f486a] rounded-lg p-4 cursor-pointer hover:border-primary/50 hover:shadow-[0_0_15px_rgba(6,107,249,0.1)] transition-all group">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-purple-500/10 text-purple-400 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Design</span>
+</div>
+<h4 class="text-white font-medium text-sm leading-snug mb-3 group-hover:text-primary transition-colors">Update color palette for dark mode contrast</h4>
+<div class="flex items-center gap-1 mb-3">
+<div class="h-1.5 w-full bg-surface-highlight rounded-full overflow-hidden">
+<div class="h-full bg-purple-500 w-1/3"></div>
+</div>
+<span class="text-[10px] text-slate-400">33%</span>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-2 text-slate-500 text-xs">
+<span class="material-symbols-outlined text-[14px]">flag</span>
+</div>
+<img class="size-6 rounded-full border border-surface-dark" data-alt="User Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZfisYjoznp_kzSuIqvzyksq8jlX4gtTZFD0VwmKzcTQbNlhYRHjiEbPSNsqBSzj6r5-iM_Ld_76xlMpBQqR27NL3JpOVJbSpBkPdSErOUMKxbdvjUtgNAn8D3eU03PQbxD9SOhcdyqzVp6JkAlSR9hPaIfL2wdF14RhhC4GEOuZtNxU7ssc3WXxHGV3QjBRx0IygXBeWGAfFMnPSxJfDXmMVZTOAOOVVVMTt2b3tmi2yUdzuRRsYJoPbX3EoZGGoe6ngm46dajnk"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: In Progress -->
+<div class="flex flex-col w-80 h-full gap-4">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-primary animate-pulse"></span>
+<h3 class="font-bold text-primary text-sm tracking-wide">IN PROGRESS</h3>
+<span class="px-2 py-0.5 rounded bg-primary/20 text-xs text-primary font-medium">3</span>
+</div>
+<button class="text-slate-500 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+<div class="flex-1 flex flex-col gap-3 overflow-y-auto pr-2 pb-2">
+<!-- Active Card (Selected) -->
+<div class="relative bg-surface-dark border border-primary rounded-lg p-4 cursor-pointer shadow-[0_0_20px_rgba(6,107,249,0.15)] transition-all group">
+<!-- Highlight Indicator -->
+<div class="absolute -left-[1px] top-4 bottom-4 w-1 bg-primary rounded-r"></div>
+<div class="flex justify-between items-start mb-2 pl-2">
+<span class="bg-red-500/10 text-red-400 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Bug Fix</span>
+<span class="flex items-center gap-1 text-[10px] text-orange-400 font-bold bg-orange-400/10 px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[12px]">timer</span> 2h 15m
+                                </span>
+</div>
+<h4 class="text-white font-bold text-sm leading-snug mb-2 pl-2">TSK-129: Fix Dashboard Layout Shift</h4>
+<p class="text-xs text-slate-400 mb-3 line-clamp-2 pl-2">Layout shifts unexpectedly when loading the analytics graph widget on smaller screens.</p>
+<div class="flex items-center justify-between mt-auto pl-2">
+<div class="flex -space-x-2">
+<img class="size-6 rounded-full border border-surface-dark ring-2 ring-surface-dark" data-alt="Avatar 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC48YmCQQgT4QCpXBQHEjjdmi9ENr_n_aRQs1_FKtuSURi6PlNb4m9OTDTFGdQohIlRU4K1fkIXO7xFwAYSvRlgCAr8g2j3uuh06Vt-dPcp_-zAQDIM1YnR4gmQfxU42uROBJv19lo-wa-BWvHGdJgGtIqutqUOYdtr5IlKnr_Kn4oK5NDrj4dCHbrw5aorXQD-M61bpE3tKKHPxLnKpOLPvnRP8o1fV2VexHCOg6mdM6au8UmKp3w-uA9CcsS68PaazYNWYq6cA4U"/>
+<img class="size-6 rounded-full border border-surface-dark ring-2 ring-surface-dark" data-alt="Avatar 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPR3zRlEwZgSq_m6MXzyhQaB_i_L0cs8MO9yTFbDp0_BWgCf2pcCQlnA2JIzdPvOlyXJABlVH95eDllztBKZwxyJxRQklhqAKt-l39Mb7RidWUN0AjIaeF1qL694d0AnytEnt1V55mixFlt7i6Q9b0mcrGjR1QUXnCsqxYQCRqDjOSupk5wN9xirmm7dg97G47Hg6V1Jo1vt2s2edRNj_YxPSPkVkYVQhDPV3cvV5AbcTWMfSzzvItv72JHkoKGzyCDXPKdePp8k4"/>
+</div>
+<span class="text-[10px] font-mono text-slate-500">Due Today</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-dark border border-[#2f486a] rounded-lg p-4 cursor-pointer hover:border-primary/50 hover:shadow-[0_0_15px_rgba(6,107,249,0.1)] transition-all group opacity-80">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-green-500/10 text-green-400 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Feature</span>
+</div>
+<h4 class="text-white font-medium text-sm leading-snug mb-3 group-hover:text-primary transition-colors">Implement OAuth 2.0 flow</h4>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-2 text-slate-500 text-xs">
+<span class="material-symbols-outlined text-[14px]">link</span> 4
+                                </div>
+<img class="size-6 rounded-full border border-surface-dark" data-alt="User Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy62u15S24KlsO3vH7IjqP95kxBrwc34wh-1Igr1_nPUeo7HV8FMo3Z_oqIp5LHhV6g-CN7wb1pIAHT3xC-RZg79cs9HyVH9DK9IU5y8ZMxChV6qhpw29QEFjmVLpy7qIrVS1VVqi2U3mbX3rhLQLgfJSPcSY3tI3veOQV0nG4x1OFm3ZTmX182_U4rQPMEzHwU0l9-lo7obqJymkmqMseE9sVUncaT_AfrrbbaA1YbuBQz_csNvQ2CmLnXRNok2cUtCs0eRDYuq0"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Review -->
+<div class="flex flex-col w-80 h-full gap-4">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-orange-400"></span>
+<h3 class="font-bold text-slate-300 text-sm tracking-wide">REVIEW</h3>
+<span class="px-2 py-0.5 rounded bg-surface-highlight text-xs text-slate-400 font-medium">2</span>
+</div>
+<button class="text-slate-500 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+<div class="flex-1 flex flex-col gap-3 overflow-y-auto pr-2 pb-2">
+<!-- Card 4 -->
+<div class="bg-surface-dark border border-[#2f486a] rounded-lg p-4 cursor-pointer hover:border-primary/50 hover:shadow-[0_0_15px_rgba(6,107,249,0.1)] transition-all group">
+<div class="w-full h-24 mb-3 rounded overflow-hidden relative">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="Data visualization preview" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_y7RV6DNEMUIIrwVp6wgbXPHgICb5TqpnpdFziR4joIBSYHyW4xZAntH8ezQ_MJnqT__I-J38WP7yJjrUSxfhofKlwzXGHLwwp3o0dbBDgnnjCE6kODSBPvgKf3rPLW59ZNrYWsYPrckkGwXtOAQs_J5ohO3sWMlQFwlFvUip7_U4Hpn0RETM4fI3NiA1Wgzf66lRxRCvxczcXExWavYaHjEknDFFBbOB_bvcHi_WzUF4TA5AOtq41kL_yo0SH5nAx2e4K3lVG0E"/>
+</div>
+<h4 class="text-white font-medium text-sm leading-snug mb-3 group-hover:text-primary transition-colors">Chart animations performance tuning</h4>
+<div class="flex items-center justify-between mt-auto">
+<span class="bg-surface-highlight text-slate-400 text-[10px] px-2 py-1 rounded">#PERF-22</span>
+<img class="size-6 rounded-full border border-surface-dark" data-alt="User Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCva8W4LEPsHban4ZNUdnwd4wUdkG7mIY3tZnGvJeSQQdkhNfjfU1BqcOiZCnw2Fm2aMK1a_saTLgYCluM-Fa_uVjxYd1TosL28Qwy36nl13EDs9d6zt-ORsVjnsj53Ehre-Q2sN_HZzftt-ZytSuDJvgjJomqWjgvlxIBO68ZY2KsXuWDgfxwzyYRinouICRXAQ-LgncWrslNli1nP2Y7FOnfbg0KiTP-wPuV6FoyXVqmQWuWKjZrXCOPZcXiFKsmMJnBR61fg7Ss"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Done -->
+<div class="flex flex-col w-80 h-full gap-4 opacity-60 hover:opacity-100 transition-opacity">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-green-500"></span>
+<h3 class="font-bold text-slate-300 text-sm tracking-wide">DONE</h3>
+<span class="px-2 py-0.5 rounded bg-surface-highlight text-xs text-slate-400 font-medium">12</span>
+</div>
+<button class="text-slate-500 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+<div class="flex-1 flex flex-col gap-3 overflow-y-auto pr-2 pb-2">
+<!-- Card 5 -->
+<div class="bg-surface-dark border border-[#2f486a] rounded-lg p-4 cursor-pointer">
+<h4 class="text-slate-400 font-medium text-sm leading-snug line-through decoration-slate-600">Initial project setup and repo creation</h4>
+<div class="flex items-center gap-2 mt-2 text-green-500 text-xs">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Completed yesterday
+                            </div>
+</div>
+<!-- Card 6 -->
+<div class="bg-surface-dark border border-[#2f486a] rounded-lg p-4 cursor-pointer">
+<h4 class="text-slate-400 font-medium text-sm leading-snug line-through decoration-slate-600">Configure CI/CD pipelines</h4>
+<div class="flex items-center gap-2 mt-2 text-green-500 text-xs">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Completed 2 days ago
+                            </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Slide-over Detail Panel -->
+<aside class="fixed right-0 top-0 h-full w-[450px] bg-[#101823]/95 glass-panel border-l border-[#2f486a] shadow-[-10px_0_40px_rgba(0,0,0,0.5)] z-50 transform transition-transform duration-300 flex flex-col">
+<!-- Panel Header -->
+<div class="flex items-center justify-between px-6 py-4 border-b border-[#2f486a]">
+<div class="flex items-center gap-3">
+<span class="bg-background-dark text-slate-400 text-xs font-mono px-2 py-1 rounded border border-[#2f486a]">TSK-129</span>
+<span class="bg-red-500/20 text-red-400 text-xs font-bold px-2 py-1 rounded border border-red-500/20">BUG</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="size-8 flex items-center justify-center rounded hover:bg-surface-highlight text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">open_in_full</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded hover:bg-surface-highlight text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto px-6 py-6 custom-scrollbar">
+<!-- Title -->
+<h2 class="text-2xl font-bold text-white mb-6 leading-tight">Fix Dashboard Layout Shift on Mobile Viewport</h2>
+<!-- Time Logging Widget -->
+<div class="bg-gradient-to-b from-[#1e293b] to-[#0f1723] rounded-xl border border-primary/30 p-5 mb-8 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">timer</span>
+</div>
+<h3 class="text-slate-400 text-xs font-bold uppercase tracking-wider mb-4">Time Tracking</h3>
+<div class="flex items-end justify-between gap-4">
+<div>
+<div class="text-4xl font-mono text-white font-bold tracking-widest tabular-nums mb-1">00:45:12</div>
+<p class="text-xs text-slate-500">Total logged today</p>
+</div>
+<button class="h-12 px-6 rounded-lg bg-gradient-to-r from-neon-violet to-neon-pink hover:from-violet-500 hover:to-pink-500 text-white font-bold shadow-[0_0_20px_rgba(139,92,246,0.4)] transition-all flex items-center gap-2 active:scale-95">
+<span class="material-symbols-outlined">play_arrow</span>
+                        Start Timer
+                    </button>
+</div>
+</div>
+<!-- Meta Data Grid -->
+<div class="grid grid-cols-2 gap-6 mb-8">
+<div>
+<label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Assignee</label>
+<div class="flex items-center gap-2 group cursor-pointer">
+<img class="size-8 rounded-full ring-2 ring-transparent group-hover:ring-primary transition-all" data-alt="Avatar 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP5FNMhjvD3-qBHDGi3mBMMWHo79n0dIW00lX4nnJL0JtvVGS1R4xwtnnbpWxRzGlNQ6uhKdkVT6m0xtX1GDoFDn9XrI3pGlC0VdtCa-8QIs4iSacQaQJyEejeLYS2bAuw8f9qlxjxUzEqgrQ7s2xjfkvT9sAgk35ko0-62lPXAd3Aq8zlTNaFk_sbC57pw1HLF40smUJPeBkF91Dw0z_OOjnzHWl-XRo1X-YKQ5AkbyyMUQM49RH4pZfH5vD1b4WYW9YrQku4gsU"/>
+<span class="text-white text-sm font-medium">David Chen</span>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Due Date</label>
+<div class="flex items-center gap-2 text-white text-sm font-medium">
+<span class="material-symbols-outlined text-red-400 text-[18px]">calendar_today</span>
+<span class="text-red-400">Today, 5:00 PM</span>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Priority</label>
+<div class="flex items-center gap-2 text-white text-sm font-medium">
+<span class="material-symbols-outlined text-orange-400 text-[18px]">priority_high</span>
+<span>High Priority</span>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Estimate</label>
+<div class="flex items-center gap-2 text-white text-sm font-medium">
+<span class="material-symbols-outlined text-slate-400 text-[18px]">functions</span>
+<span>3 Points</span>
+</div>
+</div>
+</div>
+<!-- Description -->
+<div class="mb-8">
+<label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Description</label>
+<div class="prose prose-invert prose-sm max-w-none text-slate-300">
+<p>The dashboard chart widget causes a layout shift (CLS &gt; 0.1) when loading on viewport widths under 768px. This is affecting our core web vitals score.</p>
+<ul class="list-disc pl-4 mt-2 space-y-1 text-slate-400">
+<li>Replicate issue on mobile simulator</li>
+<li>Identify the height calculation delay in the chart library</li>
+<li>Implement a skeleton loader with fixed aspect ratio</li>
+</ul>
+</div>
+</div>
+<!-- Activity Feed -->
+<div>
+<div class="flex items-center justify-between mb-4">
+<label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Activity</label>
+<button class="text-xs text-primary hover:underline">View All</button>
+</div>
+<div class="space-y-4">
+<!-- Comment Input -->
+<div class="flex gap-3 mb-6">
+<img class="size-8 rounded-full opacity-50" data-alt="Current User" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBagzX4ur0a_T_S4Vui7Fw0ppMkrWTAnm3VoLJelOn6WD64jeZrCsmtFZ3tzL7OF6Ym4nF6b__MlTQbWWVWyGzlhCRUuy7PwmTnGUN42wuz6uVzjl_4VCtJFuahoGKu0QyVL6WQc62CZLWdmFF5AAJnluKIWLwYmo4YoPwJItHi68eNKjfqkxi4kU6ymnIn-dfpFnLy6FJ8dr5QGeP3AIGR7oOqLeDvRvKViUkehAmTtCFuLqdwiXvE2L4EfR3Aa5hOiVnp-NlWtGY"/>
+<div class="flex-1">
+<input class="w-full bg-surface-dark border border-[#2f486a] rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary placeholder-slate-600" placeholder="Add a comment..." type="text"/>
+</div>
+</div>
+<!-- Feed Item 1 -->
+<div class="flex gap-3">
+<div class="flex flex-col items-center">
+<img class="size-8 rounded-full border border-surface-dark" data-alt="User Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAljg4pYYSRQ4YRzCw2MNMdN9xYgX7RFB4gKL0OZaBhLi3UA0TjL2yUhvoE14o8B2RjoyrV4SGUwvtx8WrU-Iyw0XKHiR-PioCoL1JKXj93C86HyArDZMm35eEOf4OvDbI0LjVQeFtu3H8SMNWWkq0yk64HEf-NLuTwyX5ptESQd8pyx3xPIpiN-Y0rZLOKChpAs-uStbhEVmg26khTaAhIAaCRbLLJ_pjvOcnICFXAAyYnQzwj-H6uH6Pu4CuVHdF1oDQubJeNdR8"/>
+<div class="w-px h-full bg-[#2f486a] my-1"></div>
+</div>
+<div class="pb-4">
+<div class="flex items-baseline justify-between w-full mb-1">
+<span class="text-sm font-bold text-white mr-2">Sarah Jenkins</span>
+<span class="text-xs text-slate-500">2h ago</span>
+</div>
+<p class="text-sm text-slate-400">Moved to <span class="text-primary font-medium">In Progress</span>.</p>
+</div>
+</div>
+<!-- Feed Item 2 -->
+<div class="flex gap-3">
+<div class="flex flex-col items-center">
+<img class="size-8 rounded-full border border-surface-dark" data-alt="User Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA14Z5h59KYHrFcTwsDeTGbLWlBhdbX_iUbzRLdDXJraODNiXwSfZaZWDSlxCW3Xotim3idULdpeaWxp-lvn71zDRr3xC_hxXnNn24E1mg7A58FIZMTpSdBoazwzfIuWz2QkePh5nDR44znvf6RQ1xEjZ4JGk2kH2EwCK8WlvTxoRYrzhYweAxQC3ExxAlhRpBEvhjFrmPNNHD5R3UPJYpifCigzoEU8vzD1uzRpLURAPqa53PdG7rY8yi8YHjYIm93Heu2Ckre0mU"/>
+</div>
+<div>
+<div class="flex items-baseline justify-between w-full mb-1">
+<span class="text-sm font-bold text-white mr-2">Mike Ross</span>
+<span class="text-xs text-slate-500">Yesterday</span>
+</div>
+<p class="text-sm text-slate-300">I noticed this happens specifically when the pie chart data is empty. Might be a div collapsing to 0 height.</p>
+<div class="mt-2 flex gap-2">
+<button class="text-xs text-slate-500 hover:text-white flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">thumb_up</span> 2</button>
+<button class="text-xs text-slate-500 hover:text-white">Reply</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Actions -->
+<div class="p-4 border-t border-[#2f486a] bg-[#101823]">
+<div class="flex gap-3">
+<button class="flex-1 bg-surface-highlight hover:bg-[#2f486a] text-white py-2 rounded-lg text-sm font-medium transition-colors">Mark as Done</button>
+<button class="size-10 flex items-center justify-center rounded-lg bg-surface-highlight hover:bg-[#2f486a] text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+</aside>
+</body></html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Executive Dashboard Overview</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#066bf9",
+                        "primary-dark": "#0558ce",
+                        "primary-light": "#3b82f6",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0f1723",
+                        "surface-dark": "#16202e",
+                        "surface-border": "#1e293b",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "sans": ["Space Grotesk", "sans-serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                    boxShadow: {
+                        "glow": "0 0 15px rgba(6, 107, 249, 0.15)",
+                        "glow-hover": "0 0 20px rgba(6, 107, 249, 0.3)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit browsers */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f1723;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased overflow-hidden">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- Side Navigation -->
+<aside class="hidden w-64 flex-col border-r border-surface-border bg-background-dark md:flex">
+<div class="flex h-16 items-center gap-3 px-6 border-b border-surface-border">
+<div class="flex h-8 w-8 items-center justify-center rounded bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-[20px]">hexagon</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold tracking-tight text-white">Nexus Enterprise</span>
+<span class="text-[10px] font-medium text-slate-500">v2.4.0</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col justify-between overflow-y-auto px-3 py-4">
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 rounded-lg bg-primary/10 px-3 py-2 text-sm font-medium text-primary" href="#">
+<span class="material-symbols-outlined filled text-[20px]">dashboard</span>
+                        Dashboard
+                    </a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:bg-surface-dark hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">folder_open</span>
+                        Projects
+                    </a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:bg-surface-dark hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+                        Team
+                    </a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:bg-surface-dark hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+                        Reports
+                    </a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:bg-surface-dark hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment</span>
+                        Tasks
+                        <span class="ml-auto flex h-5 w-5 items-center justify-center rounded-full bg-primary/20 text-[10px] font-bold text-primary">12</span>
+</a>
+</nav>
+<nav class="flex flex-col gap-1 border-t border-surface-border pt-4">
+<div class="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">System</div>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:bg-surface-dark hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+                        Settings
+                    </a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:bg-surface-dark hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+                        Help &amp; Support
+                    </a>
+</nav>
+</div>
+<div class="border-t border-surface-border p-4">
+<div class="flex items-center gap-3 rounded-lg bg-surface-dark p-3 shadow-glow border border-surface-border">
+<div class="relative h-9 w-9 overflow-hidden rounded-full bg-slate-700">
+<img alt="User profile avatar" class="h-full w-full object-cover" data-alt="Close up portrait of a man in professional attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZBAxUdwzCrDecNgWudr4wWutKp60l10lTSvbO9oqVWNqW0nvdbjzqSSRIg7hcebwvzSEtDhvP65rdqunmOGTbqRdyeaZ1y2-Yenco_3IxL3y-ENslgMcendWGnrgFj2dBX0evwppQwf_19_YnrygK4MJU1gaaBgRQ2awYE5tkkdCuYmKFHOS7MtLZ-BXi6dMNO1323AHlVQPSirbOI7d1l8tuextU6PVaSGP7elOF1efGTMEQW7uC1pBBihyiB8TTcvbjKljN_j8"/>
+<div class="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-surface-dark bg-green-500"></div>
+</div>
+<div class="flex flex-1 flex-col overflow-hidden">
+<span class="truncate text-xs font-bold text-white">Alex Morgan</span>
+<span class="truncate text-[10px] text-slate-400">Lead Engineer</span>
+</div>
+<button class="text-slate-400 hover:text-white">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex flex-1 flex-col overflow-hidden relative">
+<!-- Header -->
+<header class="flex h-16 w-full items-center justify-between border-b border-surface-border bg-background-dark/80 px-6 backdrop-blur-md z-10">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-slate-400 hover:text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-lg font-bold text-white tracking-tight flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">analytics</span>
+                        Executive Overview
+                    </h1>
+</div>
+<div class="flex flex-1 items-center justify-end gap-4">
+<!-- Global Search -->
+<div class="hidden max-w-md flex-1 md:flex">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-primary transition-colors text-[20px]">search</span>
+<input class="h-10 w-full rounded-lg border border-surface-border bg-surface-dark pl-10 pr-4 text-sm text-white placeholder-slate-500 focus:border-primary focus:bg-surface-dark focus:outline-none focus:ring-1 focus:ring-primary transition-all" placeholder="Search projects, tasks, or metrics..." type="text"/>
+<div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+<kbd class="hidden rounded border border-surface-border bg-background-dark px-1.5 py-0.5 text-[10px] font-bold text-slate-500 lg:inline-block">⌘ K</kbd>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-2 border-l border-surface-border pl-4">
+<button class="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:bg-surface-dark hover:text-white transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 h-2 w-2 rounded-full bg-red-500 ring-2 ring-background-dark"></span>
+</button>
+<button class="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:bg-surface-dark hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto bg-background-dark p-6">
+<div class="mx-auto max-w-7xl flex flex-col gap-6">
+<!-- KPI Cards Grid -->
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+<!-- Card 1 -->
+<div class="group relative overflow-hidden rounded-xl border border-surface-border bg-surface-dark p-5 transition-all hover:border-primary/50 hover:shadow-glow-hover">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-sm font-medium text-slate-400">Total Hours</p>
+<h3 class="mt-2 text-2xl font-bold text-white">1,240h</h3>
+</div>
+<div class="rounded-lg bg-primary/10 p-2 text-primary">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<span class="flex items-center text-xs font-medium text-emerald-500 bg-emerald-500/10 px-1.5 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px] mr-0.5">trending_up</span>
+                                    12%
+                                </span>
+<span class="text-xs text-slate-500">vs last month</span>
+</div>
+<div class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-primary/5 blur-xl transition-all group-hover:bg-primary/10"></div>
+</div>
+<!-- Card 2 -->
+<div class="group relative overflow-hidden rounded-xl border border-surface-border bg-surface-dark p-5 transition-all hover:border-primary/50 hover:shadow-glow-hover">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-sm font-medium text-slate-400">Project Cost</p>
+<h3 class="mt-2 text-2xl font-bold text-white">$45.2k</h3>
+</div>
+<div class="rounded-lg bg-primary/10 p-2 text-primary">
+<span class="material-symbols-outlined text-[20px]">attach_money</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<span class="flex items-center text-xs font-medium text-slate-400 bg-slate-700/30 px-1.5 py-0.5 rounded">
+                                    0%
+                                </span>
+<span class="text-xs text-slate-500">on budget</span>
+</div>
+<div class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-primary/5 blur-xl transition-all group-hover:bg-primary/10"></div>
+</div>
+<!-- Card 3 -->
+<div class="group relative overflow-hidden rounded-xl border border-surface-border bg-surface-dark p-5 transition-all hover:border-primary/50 hover:shadow-glow-hover">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-sm font-medium text-slate-400">Active Tasks</p>
+<h3 class="mt-2 text-2xl font-bold text-white">34</h3>
+</div>
+<div class="rounded-lg bg-primary/10 p-2 text-primary">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<span class="flex items-center text-xs font-medium text-emerald-500 bg-emerald-500/10 px-1.5 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px] mr-0.5">trending_up</span>
+                                    8%
+                                </span>
+<span class="text-xs text-slate-500">productivity spike</span>
+</div>
+<div class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-primary/5 blur-xl transition-all group-hover:bg-primary/10"></div>
+</div>
+<!-- Card 4 -->
+<div class="group relative overflow-hidden rounded-xl border border-surface-border bg-surface-dark p-5 transition-all hover:border-primary/50 hover:shadow-glow-hover">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-sm font-medium text-slate-400">Pending Approvals</p>
+<h3 class="mt-2 text-2xl font-bold text-white">5</h3>
+</div>
+<div class="rounded-lg bg-orange-500/10 p-2 text-orange-500">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<span class="flex items-center text-xs font-medium text-orange-500 bg-orange-500/10 px-1.5 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px] mr-0.5">priority_high</span>
+                                    Urgent
+                                </span>
+<span class="text-xs text-slate-500">needs review</span>
+</div>
+<div class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-orange-500/5 blur-xl transition-all group-hover:bg-orange-500/10"></div>
+</div>
+</div>
+<!-- Main Grid Layout -->
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+<!-- Main Chart Section -->
+<div class="flex flex-col rounded-xl border border-surface-border bg-surface-dark p-6 shadow-sm lg:col-span-2">
+<div class="mb-6 flex items-center justify-between">
+<div>
+<h2 class="text-lg font-bold text-white">Project Velocity</h2>
+<p class="text-sm text-slate-400">Story points completed over time</p>
+</div>
+<div class="flex items-center gap-2 rounded-lg bg-background-dark p-1 border border-surface-border">
+<button class="rounded px-3 py-1 text-xs font-medium text-white bg-primary shadow-sm">30 Days</button>
+<button class="rounded px-3 py-1 text-xs font-medium text-slate-400 hover:text-white hover:bg-surface-border transition-colors">90 Days</button>
+</div>
+</div>
+<!-- Chart Visual -->
+<div class="relative flex h-64 w-full items-end justify-between gap-2 px-2 pb-6 pt-10">
+<!-- Background Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between px-2 pb-6 pt-10 pointer-events-none">
+<div class="w-full border-t border-dashed border-slate-700/50"></div>
+<div class="w-full border-t border-dashed border-slate-700/50"></div>
+<div class="w-full border-t border-dashed border-slate-700/50"></div>
+<div class="w-full border-t border-dashed border-slate-700/50"></div>
+<div class="w-full border-t border-surface-border"></div>
+</div>
+<!-- Chart Bars/Line approximation with CSS -->
+<!-- We will create a stylized area chart look using clip-path or simple SVG -->
+<svg class="absolute inset-0 h-full w-full px-2 pb-6 pt-10" preserveaspectratio="none" viewbox="0 0 100 100">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#066bf9" stop-opacity="0.5"></stop>
+<stop offset="100%" stop-color="#066bf9" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,80 C10,75 15,60 25,65 C35,70 40,50 50,45 C60,40 65,55 75,35 C85,15 90,25 100,20 L100,100 L0,100 Z" fill="url(#chartGradient)"></path>
+<path d="M0,80 C10,75 15,60 25,65 C35,70 40,50 50,45 C60,40 65,55 75,35 C85,15 90,25 100,20" fill="none" stroke="#066bf9" stroke-width="0.5"></path>
+<!-- Tooltip Indicator Point -->
+<circle cx="75" cy="35" fill="#fff" r="1" stroke="#066bf9" stroke-width="0.5"></circle>
+</svg>
+<!-- X Axis Labels -->
+<div class="absolute bottom-0 left-0 right-0 flex justify-between px-2 text-[10px] text-slate-500 font-mono">
+<span>Week 1</span>
+<span>Week 2</span>
+<span>Week 3</span>
+<span>Week 4</span>
+<span>Week 5</span>
+<span>Current</span>
+</div>
+<!-- Floating Tooltip Mockup -->
+<div class="absolute right-[20%] top-[30%] z-10 rounded bg-slate-800 px-2 py-1 text-xs font-bold text-white shadow-lg border border-slate-700">
+                                    78 Points
+                                    <div class="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-slate-800 border-r border-b border-slate-700"></div>
+</div>
+</div>
+</div>
+<!-- Activity Timeline -->
+<div class="flex flex-col rounded-xl border border-surface-border bg-surface-dark p-6 shadow-sm">
+<div class="mb-4 flex items-center justify-between">
+<h2 class="text-lg font-bold text-white">Recent Activity</h2>
+<button class="text-slate-500 hover:text-white">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+<div class="flex flex-col gap-0 relative">
+<!-- Connecting Line -->
+<div class="absolute left-[19px] top-3 bottom-3 w-px bg-surface-border"></div>
+<!-- Item 1 -->
+<div class="group relative flex gap-4 pb-6">
+<div class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-surface-border bg-surface-dark ring-4 ring-surface-dark transition-all group-hover:border-primary group-hover:text-primary">
+<span class="material-symbols-outlined text-[18px] text-emerald-500">rocket_launch</span>
+</div>
+<div class="flex flex-col pt-1">
+<p class="text-sm text-slate-300"><span class="font-bold text-white">Production Deploy</span> initiated by <span class="text-primary hover:underline cursor-pointer">@sarah_j</span></p>
+<span class="text-xs text-slate-500 mt-1">10m ago</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="group relative flex gap-4 pb-6">
+<div class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-surface-border bg-surface-dark ring-4 ring-surface-dark transition-all group-hover:border-primary group-hover:text-primary">
+<span class="material-symbols-outlined text-[18px] text-blue-400">comment</span>
+</div>
+<div class="flex flex-col pt-1">
+<p class="text-sm text-slate-300"><span class="font-bold text-white">Alex M.</span> commented on <span class="text-primary hover:underline cursor-pointer">Ticket #429</span></p>
+<div class="mt-2 rounded bg-background-dark p-2 text-xs italic text-slate-400 border border-surface-border">
+                                            "Updated the API schema, please review."
+                                        </div>
+<span class="text-xs text-slate-500 mt-1">1h ago</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="group relative flex gap-4 pb-6">
+<div class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-surface-border bg-surface-dark ring-4 ring-surface-dark transition-all group-hover:border-primary group-hover:text-primary">
+<span class="material-symbols-outlined text-[18px] text-purple-400">merge</span>
+</div>
+<div class="flex flex-col pt-1">
+<p class="text-sm text-slate-300"><span class="font-bold text-white">Pull Request #88</span> merged into <span class="font-mono text-xs bg-slate-800 px-1 rounded text-slate-300">develop</span></p>
+<span class="text-xs text-slate-500 mt-1">3h ago</span>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="group relative flex gap-4">
+<div class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-surface-border bg-surface-dark ring-4 ring-surface-dark transition-all group-hover:border-primary group-hover:text-primary">
+<span class="material-symbols-outlined text-[18px] text-orange-400">warning</span>
+</div>
+<div class="flex flex-col pt-1">
+<p class="text-sm text-slate-300"><span class="font-bold text-white">System Alert</span>: High memory usage on <span class="font-mono text-xs bg-slate-800 px-1 rounded text-slate-300">node-04</span></p>
+<span class="text-xs text-slate-500 mt-1">5h ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Detailed Table -->
+<div class="rounded-xl border border-surface-border bg-surface-dark overflow-hidden">
+<div class="flex items-center justify-between p-6 border-b border-surface-border">
+<h2 class="text-lg font-bold text-white">Active Sprints Tasks</h2>
+<button class="flex items-center gap-2 rounded-lg bg-background-dark px-3 py-1.5 text-xs font-bold text-white hover:bg-surface-border transition-colors border border-surface-border">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+                                Filter
+                            </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm text-slate-400">
+<thead class="bg-background-dark text-xs uppercase text-slate-500 font-bold tracking-wider">
+<tr>
+<th class="px-6 py-4" scope="col">Task Name</th>
+<th class="px-6 py-4" scope="col">Assignee</th>
+<th class="px-6 py-4" scope="col">Status</th>
+<th class="px-6 py-4" scope="col">Priority</th>
+<th class="px-6 py-4 text-right" scope="col">Due Date</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-border">
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 font-medium text-white flex items-center gap-2">
+<div class="bg-primary/20 p-1 rounded text-primary">
+<span class="material-symbols-outlined text-[16px]">code</span>
+</div>
+                                            Implement Auth0 Integration
+                                        </td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<img class="h-6 w-6 rounded-full object-cover ring-2 ring-surface-dark" data-alt="Team member avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1Foct4QmJoRhN3BY4oIeSomX-2VQalzZ13c_cFb8ZkgtUqkS3G7qXZS3H3o7WbHRGlaaMDDUTrWVOXOjtb_aCl-fgQthnkfwKvw4jPMhhexjR9GmOFJXI0An1Flgd2vfGXXBCZawzAXJyCy4YArKJroOeGlFuu4r3rjayz_eierNFLZKiqvR5OjeiE3jcN7RQ98QfhcDB72Ve2O4OH1LA5b1SOZMsjKdZktlJ1Av3LT9N5ofGq0XnaJvS_b47NL9M1pTPvvqaVwc"/>
+<span>Alex Morgan</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-blue-500/10 px-2.5 py-0.5 text-xs font-medium text-blue-400 border border-blue-500/20">
+                                                In Progress
+                                            </span>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1 text-orange-400">
+<span class="material-symbols-outlined text-[16px]">keyboard_double_arrow_up</span>
+                                                High
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right font-mono text-slate-500">
+                                            Oct 24
+                                        </td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 font-medium text-white flex items-center gap-2">
+<div class="bg-purple-500/20 p-1 rounded text-purple-400">
+<span class="material-symbols-outlined text-[16px]">design_services</span>
+</div>
+                                            Redesign Dashboard Layout
+                                        </td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<img class="h-6 w-6 rounded-full object-cover ring-2 ring-surface-dark" data-alt="Team member avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmGOCk4JUuv4r36HfaCyd_Z2gRZ3C-4o37D03o4U4bVGhBlAF8lMCU305viQg9o3V6U8ZNQTsLOZHrrdWrw49DIgRI3BaBHaG_YqxqpxbOnfS6MU7sIJ2_z0dkaKHjb9PfRaslNevsQbJwI_yzp_wp14Su-IUESbqDjBVrj3eiySZpY6qRRBopc9CvcoQ2fONmNFo8BRKjTMIO8ZpuvnJygcjrbS5f4MLzSLMtbsUL-zPR9JE8Wz5OZ29O2-GShb171tVOozVXgQ4"/>
+<span>Sarah Jones</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-purple-500/10 px-2.5 py-0.5 text-xs font-medium text-purple-400 border border-purple-500/20">
+                                                Review
+                                            </span>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+                                                Medium
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right font-mono text-slate-500">
+                                            Oct 26
+                                        </td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 font-medium text-white flex items-center gap-2">
+<div class="bg-emerald-500/20 p-1 rounded text-emerald-400">
+<span class="material-symbols-outlined text-[16px]">bug_report</span>
+</div>
+                                            Fix Mobile Navigation Bug
+                                        </td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="h-6 w-6 rounded-full bg-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-300 ring-2 ring-surface-dark">JD</div>
+<span>John Doe</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-slate-700/50 px-2.5 py-0.5 text-xs font-medium text-slate-400 border border-slate-600/30">
+                                                Backlog
+                                            </span>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1 text-red-400">
+<span class="material-symbols-outlined text-[16px]">priority_high</span>
+                                                Critical
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right font-mono text-slate-500">
+                                            Oct 28
+                                        </td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

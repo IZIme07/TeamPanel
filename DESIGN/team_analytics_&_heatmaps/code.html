@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Team Analytics &amp; Heatmaps</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#066bf9",
+                        "primary-glow": "rgba(6, 107, 249, 0.4)",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0f1723",
+                        "card-dark": "#162030",
+                        "card-hover": "#1c283a",
+                        "accent-cyan": "#00d4ff",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    boxShadow: {
+                        "glow": "0 0 15px rgba(6, 107, 249, 0.2), 0 0 5px rgba(0, 212, 255, 0.1)",
+                        "glow-hover": "0 0 25px rgba(6, 107, 249, 0.4), 0 0 10px rgba(0, 212, 255, 0.2)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f1723;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2d3e57;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3e5473;
+        }
+        
+        .glass-panel {
+            background: rgba(22, 32, 48, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .chart-bar {
+            transition: height 0.5s ease-out;
+        }
+        
+        /* Subtle grid background pattern */
+        .bg-grid-pattern {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-body text-slate-300 antialiased overflow-hidden">
+<div class="flex h-screen w-full bg-grid-pattern">
+<!-- Sidebar -->
+<aside class="w-64 flex-shrink-0 border-r border-slate-800 bg-[#101823] flex flex-col justify-between p-4 z-20">
+<div class="flex flex-col gap-6">
+<!-- User Profile / Brand -->
+<div class="flex items-center gap-3 px-2">
+<div class="relative rounded-full size-10 overflow-hidden ring-2 ring-primary/50 shadow-glow">
+<img alt="DevOps Elite Logo" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpH8Pp3l3ZjpxXJVrY6zT-DtennDf7amjCeqiodY8cHS8CZYUX8rqfA9w1ttlK7T71rUQRNMh4JPFEETxkz1v-wqAZrmXLRVG96RT-TXLkVp0rKxK5IrjrIMX4ZKU8P6zc0A102IeWMtYQ4g_9oqPuZat3NEQv4JF4-4CJqBKAgC1J2vonpWTiTfHzJbmkmJP6cTt-4iOpgqAfpZIKl9bfuAkpHFLSZzbhq3XhwgOymVGcRrw3NwW2gFK3toSqqHP5le88hL6ElLU"/>
+</div>
+<div class="flex flex-col">
+<h1 class="text-white font-display font-bold text-lg leading-tight">DevOps Elite</h1>
+<p class="text-slate-400 text-xs font-medium">Enterprise Plan</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-white border-l-2 border-primary shadow-glow" href="#">
+<span class="material-symbols-outlined text-primary">dashboard</span>
+<span class="text-sm font-display font-medium">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-display font-medium">Team</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="text-sm font-display font-medium">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-sm font-display font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-display font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Actions -->
+<div class="flex flex-col gap-4">
+<div class="p-4 rounded-xl bg-gradient-to-br from-card-dark to-[#0f1723] border border-slate-800">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-display text-slate-400">Storage</span>
+<span class="text-xs font-display text-accent-cyan">85%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full w-[85%] bg-gradient-to-r from-primary to-accent-cyan rounded-full shadow-[0_0_10px_rgba(6,107,249,0.5)]"></div>
+</div>
+</div>
+<button class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Log Out</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- Decorative light bloom -->
+<div class="absolute top-[-10%] right-[10%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
+<!-- Header -->
+<header class="flex-shrink-0 h-20 px-8 flex items-center justify-between border-b border-slate-800 bg-[#0f1723]/80 backdrop-blur-sm z-10">
+<div>
+<h2 class="text-white font-display text-2xl font-bold tracking-tight">Analytics Dashboard</h2>
+<p class="text-slate-400 text-sm">Real-time insights into team velocity and project health.</p>
+</div>
+<div class="flex items-center gap-4">
+<!-- Time Range Filter -->
+<div class="flex p-1 bg-card-dark border border-slate-700 rounded-lg">
+<button class="px-4 py-1.5 text-xs font-display font-medium text-slate-400 hover:text-white rounded-md transition-colors">Day</button>
+<button class="px-4 py-1.5 text-xs font-display font-medium bg-primary text-white shadow-glow rounded-md transition-all">Week</button>
+<button class="px-4 py-1.5 text-xs font-display font-medium text-slate-400 hover:text-white rounded-md transition-colors">Month</button>
+</div>
+<button class="size-10 flex items-center justify-center rounded-full bg-card-dark border border-slate-700 text-slate-300 hover:text-white hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="size-10 flex items-center justify-center rounded-full bg-primary text-white shadow-glow hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="flex-1 overflow-y-auto p-8 z-10">
+<div class="grid grid-cols-12 gap-6 max-w-[1600px] mx-auto">
+<!-- KPI Cards Row -->
+<div class="col-span-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-2">
+<!-- Card 1 -->
+<div class="group relative overflow-hidden rounded-xl bg-card-dark border border-slate-800 p-5 hover:border-primary/30 transition-all duration-300 hover:shadow-glow hover:-translate-y-1">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-slate-400 text-sm font-medium mb-1">Total Project Cost</p>
+<h3 class="text-white font-display text-3xl font-bold tracking-tight">$124,500</h3>
+</div>
+<div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-emerald-400 text-sm font-bold font-display">+12%</span>
+<span class="text-slate-500 text-sm">vs last week</span>
+</div>
+<!-- Subtle Background Chart -->
+<div class="absolute bottom-0 right-0 w-24 h-16 opacity-10">
+<svg class="w-full h-full fill-primary" viewbox="0 0 100 50">
+<path d="M0 50 L20 30 L40 40 L60 10 L80 20 L100 0 L100 50 Z"></path>
+</svg>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group relative overflow-hidden rounded-xl bg-card-dark border border-slate-800 p-5 hover:border-primary/30 transition-all duration-300 hover:shadow-glow hover:-translate-y-1">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-slate-400 text-sm font-medium mb-1">Billable Hours</p>
+<h3 class="text-white font-display text-3xl font-bold tracking-tight">1,240h</h3>
+</div>
+<div class="p-2 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-emerald-400 text-sm font-bold font-display">+5%</span>
+<span class="text-slate-500 text-sm">vs last week</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative overflow-hidden rounded-xl bg-card-dark border border-slate-800 p-5 hover:border-primary/30 transition-all duration-300 hover:shadow-glow hover:-translate-y-1">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-slate-400 text-sm font-medium mb-1">Efficiency Score</p>
+<h3 class="text-white font-display text-3xl font-bold tracking-tight">94<span class="text-slate-500 text-lg font-normal">/100</span></h3>
+</div>
+<div class="p-2 rounded-lg bg-purple-500/10 text-purple-400">
+<span class="material-symbols-outlined">speed</span>
+</div>
+</div>
+<div class="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-gradient-to-r from-purple-500 to-accent-cyan h-full rounded-full w-[94%] shadow-[0_0_10px_rgba(168,85,247,0.5)]"></div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group relative overflow-hidden rounded-xl bg-card-dark border border-slate-800 p-5 hover:border-primary/30 transition-all duration-300 hover:shadow-glow hover:-translate-y-1">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-slate-400 text-sm font-medium mb-1">Active Contributors</p>
+<h3 class="text-white font-display text-3xl font-bold tracking-tight">28</h3>
+</div>
+<div class="p-2 rounded-lg bg-accent-cyan/10 text-accent-cyan">
+<span class="material-symbols-outlined">groups</span>
+</div>
+</div>
+<div class="flex -space-x-2 mt-1">
+<img alt="Team member avatar" class="w-8 h-8 rounded-full border-2 border-card-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmnqGzc1fbbzg9dSJu_HMHI7bFLWojZjo-ZQC-3MXjl9MU_eq8-zpLtku6xrO1J-RqfgMUrlP2P_GASKc8HzDspRZekwPxjwLvzPOSTiXhNkzfMoPKIp5NTigaxbetLBxf1jqfwArwXL7R9mmKyMEQSSodVQCbV8qQZmDmsaQG4gplP1hbMABy9T7kaRZ7htgWSwULxuVMydQxBMdGN9HbGzB6kabGqhyHZRs5Iq0lsCArIZhiNFoW2R3UYWvdU1erRAes4HbVIyQ"/>
+<img alt="Team member avatar" class="w-8 h-8 rounded-full border-2 border-card-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlvepC0Gq82ttgPgyoHTspaDiFBct33SQBoTTGrY5xoy3E1gFLW2npOK-A9baD03TeUXBqXGbmCwfX8K5r0u2SgqPE2CiMuoWbM6sGosI1a8pVByJf9OalEOK4vT_JRVEBs7NQtafSgJm9UP_s8ru9RCeaAx2aDZevfDUmuUwpJ5-ZGhic74NwgppFyPfjtMV4VGdi4QM3YCOeyo3oO6uEwaP8zIsamlKkM_tPuTdVQG1c2J_jZf2GgBMieWWtG0UucP7wwwZl4Es"/>
+<img alt="Team member avatar" class="w-8 h-8 rounded-full border-2 border-card-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_6T9fe8yeJ9su2XCzp0rTb05INJ_sjC59cGkxPgdLH665g0yBCgoFCw0lE9IZ8l1i2F-k-4sreA-sDlLd9-aeYeh1OK8pM1lCGIkDnLynF1P5dC3-K39W541CyDUywb1JDcF0ZpiCjSmdbmUq5eeB0kfvXhIvdSsJSTyjF0tTijhuF82TV_7S8gZrb2dMq_QeM9g2eYG6ZzH8exuNsMch93tU2cv3O-q2CPIpVuhkrokcIrprmlWe9QpczRaudvP05sR7ey9RwBs"/>
+<div class="w-8 h-8 rounded-full border-2 border-card-dark bg-slate-700 flex items-center justify-center text-[10px] font-bold text-white">+25</div>
+</div>
+</div>
+</div>
+<!-- Main Heatmap Section -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-6">
+<div class="glass-panel rounded-xl p-6 border border-slate-700/50 shadow-lg relative overflow-hidden">
+<!-- Header -->
+<div class="flex justify-between items-center mb-6">
+<div>
+<h3 class="text-white font-display text-lg font-semibold">Employee Contribution Heatmap</h3>
+<p class="text-slate-400 text-sm">Code commit intensity across the team</p>
+</div>
+<div class="flex items-center gap-2 text-xs text-slate-400">
+<span>Less</span>
+<div class="flex gap-1">
+<div class="w-3 h-3 rounded-sm bg-slate-800"></div>
+<div class="w-3 h-3 rounded-sm bg-primary/20"></div>
+<div class="w-3 h-3 rounded-sm bg-primary/50"></div>
+<div class="w-3 h-3 rounded-sm bg-primary"></div>
+<div class="w-3 h-3 rounded-sm bg-accent-cyan shadow-[0_0_5px_rgba(0,212,255,0.8)]"></div>
+</div>
+<span>More</span>
+</div>
+</div>
+<!-- Heatmap Grid -->
+<div class="overflow-x-auto pb-2">
+<div class="min-w-[600px] flex flex-col gap-1.5">
+<!-- Days Header -->
+<div class="flex gap-1.5 ml-32 mb-2">
+<span class="w-8 text-center text-xs text-slate-500 font-mono">Mon</span>
+<span class="w-8 text-center text-xs text-slate-500 font-mono">Tue</span>
+<span class="w-8 text-center text-xs text-slate-500 font-mono">Wed</span>
+<span class="w-8 text-center text-xs text-slate-500 font-mono">Thu</span>
+<span class="w-8 text-center text-xs text-slate-500 font-mono">Fri</span>
+<span class="w-8 text-center text-xs text-slate-500 font-mono">Sat</span>
+<span class="w-8 text-center text-xs text-slate-500 font-mono">Sun</span>
+<!-- Repeat days for visual effect -->
+<span class="w-8 text-center text-xs text-slate-500 font-mono opacity-50">Mon</span>
+<span class="w-8 text-center text-xs text-slate-500 font-mono opacity-50">Tue</span>
+<span class="w-8 text-center text-xs text-slate-500 font-mono opacity-50">Wed</span>
+<span class="w-8 text-center text-xs text-slate-500 font-mono opacity-50">Thu</span>
+<span class="w-8 text-center text-xs text-slate-500 font-mono opacity-50">Fri</span>
+</div>
+<!-- Rows -->
+<!-- Row 1 -->
+<div class="flex items-center gap-3 group/row">
+<div class="w-28 flex items-center gap-2 justify-end">
+<span class="text-xs text-slate-300 font-medium">Sarah Jenkins</span>
+<div class="size-6 rounded-full bg-slate-700 overflow-hidden">
+<img alt="Sarah Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrci8382lkrhDGR78L4nJq84GPZCXP60MRJhj-IWALZsmlS_d0tejEfMw01_o6E0UW10_wZ9K9TgolmhbEd6p19POU7FNoN-eXkXWcIvm6r9ssW0rWhwpDXtiVDKJ8Ylhe0zvTYAlWHcnSCppI2VIigA8b08_t6te7-whsLVrs4nCVYTfImy5PxiejGhzwsvgeP-V4cq9_8KOVEJArkMAs9H_8Fr0W9UGHmX4W_5KahFgPPfezLVCw90fgHtuOnxkX8EdQRv34KC8"/>
+</div>
+</div>
+<div class="flex gap-1.5">
+<!-- Heatmap cells -->
+<div class="w-8 h-8 rounded bg-primary/20 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer" title="3 Commits"></div>
+<div class="w-8 h-8 rounded bg-primary shadow-[0_0_8px_rgba(6,107,249,0.6)] hover:ring-1 hover:ring-white/50 transition-all cursor-pointer" title="12 Commits"></div>
+<div class="w-8 h-8 rounded bg-primary/50 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer" title="7 Commits"></div>
+<div class="w-8 h-8 rounded bg-slate-800 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer" title="0 Commits"></div>
+<div class="w-8 h-8 rounded bg-accent-cyan shadow-[0_0_10px_rgba(0,212,255,0.8)] hover:ring-1 hover:ring-white/50 transition-all cursor-pointer" title="18 Commits"></div>
+<div class="w-8 h-8 rounded bg-slate-800 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-slate-800 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-primary/20 opacity-50"></div>
+<div class="w-8 h-8 rounded bg-primary opacity-50"></div>
+<div class="w-8 h-8 rounded bg-primary/50 opacity-50"></div>
+<div class="w-8 h-8 rounded bg-slate-800 opacity-50"></div>
+<div class="w-8 h-8 rounded bg-primary opacity-50"></div>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="flex items-center gap-3 group/row">
+<div class="w-28 flex items-center gap-2 justify-end">
+<span class="text-xs text-slate-300 font-medium">Mike Chen</span>
+<div class="size-6 rounded-full bg-slate-700 overflow-hidden">
+<img alt="Mike Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWlExjRVIV9ItbBH1CgnSnnA6ZnHXDPThy55T0y2D2BlpQymp39hRnquAxd2NXYyAKxlq3yTV4ApbHiW7ysELhZFXgzPAn3cjG7TqFB5IKlXK-Mg3k8MPApMbNW5FAprL0gOyjTlvaypeTTyr3y1sSt6IdGABZRU6rLjRGOSodcOxc0UBAs-3rrFXp_M1_M6zo1CR7Hak9r2NABntr_4wTOB17YSewTxbfQAdbxrJMFNqoUcHybkgzvdalhA71b6YDmpbm9KeF4kA"/>
+</div>
+</div>
+<div class="flex gap-1.5">
+<div class="w-8 h-8 rounded bg-slate-800 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-primary/20 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-primary/20 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-primary shadow-[0_0_8px_rgba(6,107,249,0.6)] hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-primary/50 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-slate-800 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-slate-800 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-primary/20 opacity-50"></div>
+<div class="w-8 h-8 rounded bg-slate-800 opacity-50"></div>
+<div class="w-8 h-8 rounded bg-primary/50 opacity-50"></div>
+<div class="w-8 h-8 rounded bg-primary opacity-50"></div>
+<div class="w-8 h-8 rounded bg-primary/20 opacity-50"></div>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="flex items-center gap-3 group/row">
+<div class="w-28 flex items-center gap-2 justify-end">
+<span class="text-xs text-slate-300 font-medium">Alex Rivera</span>
+<div class="size-6 rounded-full bg-slate-700 overflow-hidden">
+<img alt="Alex Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMllh1W9WWFn2IsoBuV9Z_AS0BRpDx33tvGJ7wkip5-0-7EArUU-fjNb8r-n9kEUnerSJYfDTm4bBh_siG77Ps81E55sGVOiM3ucM3Il--Zp-vCeSjPOtW62t2b2uDa0K3Ru5vBeBH7nmD3zN_WzU9KFJC4l-dkNfeiL4ncOpRgDIoqDFDpnWgHoC6uDp1QC9tWLm2iC6nQuUJgHzxB3NX8rjf0x_lmeo4FJtAWD4-xovJXWuDNUvOxAbl1ElJE1uxvTGX6YsXdu4"/>
+</div>
+</div>
+<div class="flex gap-1.5">
+<div class="w-8 h-8 rounded bg-accent-cyan shadow-[0_0_10px_rgba(0,212,255,0.8)] hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-primary/50 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-primary hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-primary/20 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-slate-800 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-primary/20 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-primary/50 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-primary opacity-50"></div>
+<div class="w-8 h-8 rounded bg-primary/50 opacity-50"></div>
+<div class="w-8 h-8 rounded bg-primary/20 opacity-50"></div>
+<div class="w-8 h-8 rounded bg-accent-cyan opacity-50"></div>
+<div class="w-8 h-8 rounded bg-primary/50 opacity-50"></div>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="flex items-center gap-3 group/row">
+<div class="w-28 flex items-center gap-2 justify-end">
+<span class="text-xs text-slate-300 font-medium">Emma W.</span>
+<div class="size-6 rounded-full bg-slate-700 overflow-hidden">
+<img alt="Emma Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHguBar-Jdyhj5yU_C-7-dxLLj5PxA6jp5OrAzdyf8i9OiNS91AXiIBk-3Pyzepjh1eizhBpeujAt2SIFKshRL6EonCwMpIMvZE6aJWOPlbNVExLCcN4_sMeibgffRK4ILrUAOlLE8xbmGNbptWKyGV3-Wtmgz31twv-M8ynftq2AK5OkjyNHkY9BKbBqBBYBpiDNSf9LDEk3b5UNaGlSEb1g3saxBUvIHxVwwodq6lW4I9PuownvStAeP2lfz_qLD4UT_1Jpeol8"/>
+</div>
+</div>
+<div class="flex gap-1.5">
+<div class="w-8 h-8 rounded bg-slate-800 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-slate-800 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-primary/20 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-primary/20 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-primary/50 hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-primary hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-primary shadow-[0_0_8px_rgba(6,107,249,0.6)] hover:ring-1 hover:ring-white/50 transition-all cursor-pointer"></div>
+<div class="w-8 h-8 rounded bg-primary/50 opacity-50"></div>
+<div class="w-8 h-8 rounded bg-primary opacity-50"></div>
+<div class="w-8 h-8 rounded bg-primary/20 opacity-50"></div>
+<div class="w-8 h-8 rounded bg-slate-800 opacity-50"></div>
+<div class="w-8 h-8 rounded bg-primary/20 opacity-50"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Chart Section: Cost Efficiency -->
+<div class="glass-panel rounded-xl p-6 border border-slate-700/50 shadow-lg">
+<div class="flex justify-between items-end mb-6">
+<div>
+<h3 class="text-white font-display text-lg font-semibold">Cost Efficiency by Project</h3>
+<p class="text-slate-400 text-sm">Budget vs Actual Spend (Last 30 Days)</p>
+</div>
+<button class="text-primary text-sm font-medium hover:text-white transition-colors flex items-center gap-1">
+                                    View Details <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="h-48 flex items-end gap-6 relative px-2">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none z-0">
+<div class="w-full h-px bg-slate-800 border-t border-dashed border-slate-700"></div>
+<div class="w-full h-px bg-slate-800 border-t border-dashed border-slate-700"></div>
+<div class="w-full h-px bg-slate-800 border-t border-dashed border-slate-700"></div>
+<div class="w-full h-px bg-slate-800 border-t border-dashed border-slate-700"></div>
+</div>
+<!-- Bar Group 1 -->
+<div class="flex-1 flex flex-col justify-end items-center gap-2 z-10 group">
+<div class="w-full flex gap-1 items-end h-full">
+<div class="flex-1 bg-slate-700/50 rounded-t-sm h-[60%] group-hover:bg-slate-600 transition-colors relative">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Budget: $40k</div>
+</div>
+<div class="flex-1 bg-gradient-to-t from-primary/20 to-primary rounded-t-sm h-[45%] shadow-[0_0_15px_rgba(6,107,249,0.3)] relative group-hover:brightness-110 transition-all">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity font-bold whitespace-nowrap">$32k</div>
+</div>
+</div>
+<span class="text-xs text-slate-400 font-display">Alpha</span>
+</div>
+<!-- Bar Group 2 -->
+<div class="flex-1 flex flex-col justify-end items-center gap-2 z-10 group">
+<div class="w-full flex gap-1 items-end h-full">
+<div class="flex-1 bg-slate-700/50 rounded-t-sm h-[80%] group-hover:bg-slate-600 transition-colors relative">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Budget: $55k</div>
+</div>
+<div class="flex-1 bg-gradient-to-t from-primary/20 to-primary rounded-t-sm h-[75%] shadow-[0_0_15px_rgba(6,107,249,0.3)] relative group-hover:brightness-110 transition-all">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity font-bold whitespace-nowrap">$52k</div>
+</div>
+</div>
+<span class="text-xs text-slate-400 font-display">Beta</span>
+</div>
+<!-- Bar Group 3 -->
+<div class="flex-1 flex flex-col justify-end items-center gap-2 z-10 group">
+<div class="w-full flex gap-1 items-end h-full">
+<div class="flex-1 bg-slate-700/50 rounded-t-sm h-[40%] group-hover:bg-slate-600 transition-colors relative">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Budget: $20k</div>
+</div>
+<div class="flex-1 bg-gradient-to-t from-accent-cyan/20 to-accent-cyan rounded-t-sm h-[50%] shadow-[0_0_15px_rgba(0,212,255,0.3)] relative group-hover:brightness-110 transition-all">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-accent-cyan font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$24k (!)</div>
+</div>
+</div>
+<span class="text-xs text-slate-400 font-display">Gamma</span>
+</div>
+<!-- Bar Group 4 -->
+<div class="flex-1 flex flex-col justify-end items-center gap-2 z-10 group">
+<div class="w-full flex gap-1 items-end h-full">
+<div class="flex-1 bg-slate-700/50 rounded-t-sm h-[90%] group-hover:bg-slate-600 transition-colors relative">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Budget: $60k</div>
+</div>
+<div class="flex-1 bg-gradient-to-t from-primary/20 to-primary rounded-t-sm h-[65%] shadow-[0_0_15px_rgba(6,107,249,0.3)] relative group-hover:brightness-110 transition-all">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity font-bold whitespace-nowrap">$45k</div>
+</div>
+</div>
+<span class="text-xs text-slate-400 font-display">Delta</span>
+</div>
+<!-- Bar Group 5 -->
+<div class="flex-1 flex flex-col justify-end items-center gap-2 z-10 group">
+<div class="w-full flex gap-1 items-end h-full">
+<div class="flex-1 bg-slate-700/50 rounded-t-sm h-[50%] group-hover:bg-slate-600 transition-colors relative">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Budget: $35k</div>
+</div>
+<div class="flex-1 bg-gradient-to-t from-primary/20 to-primary rounded-t-sm h-[30%] shadow-[0_0_15px_rgba(6,107,249,0.3)] relative group-hover:brightness-110 transition-all">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity font-bold whitespace-nowrap">$21k</div>
+</div>
+</div>
+<span class="text-xs text-slate-400 font-display">Omega</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Recent Activity & Top Contributors -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+<!-- Top Performers -->
+<div class="glass-panel rounded-xl p-6 border border-slate-700/50 shadow-lg flex-1">
+<h3 class="text-white font-display text-lg font-semibold mb-4">Top Contributors</h3>
+<div class="flex flex-col gap-4">
+<!-- User 1 -->
+<div class="flex items-center justify-between group cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="Avatar" class="size-10 rounded-full border border-slate-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsv2IcfCPV4HOPM1A6qEqvPWIhdaKoSLJqAhtIOBSX1il2ufRHjfRZoRRdMBNrsOL3ZdgA1h3Dak2Qvbd-F-wQJb7rNGEZTGYvZBBC6nyPdXMI657oUtjfxcAXvRZsGAjD2n5CPcH28_P38KZpLk9ZSwEE07dPeJgo1ZZKSGvp5YfFM66owxdDW0VOIzo0FY-Vgw_zDCmy_GOHy17QTsSfQGANTi8-QBSvJs2XOTxj7EwuFJhFMlMjtTIa2kd9Fj_0w1908ctaBf4"/>
+<div class="absolute -bottom-1 -right-1 size-4 bg-card-dark rounded-full flex items-center justify-center">
+<div class="size-2.5 rounded-full bg-emerald-500"></div>
+</div>
+</div>
+<div>
+<p class="text-white text-sm font-medium group-hover:text-primary transition-colors">Jane Cooper</p>
+<p class="text-slate-500 text-xs">Senior Dev</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-white font-mono text-sm">98</p>
+<p class="text-slate-500 text-[10px]">Commits</p>
+</div>
+</div>
+<div class="h-px bg-slate-800 w-full"></div>
+<!-- User 2 -->
+<div class="flex items-center justify-between group cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="Avatar" class="size-10 rounded-full border border-slate-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQDqlQAtob9SVMigqBq21Ug5jYlt6KnOJls_5tnfJDKTuHmWmf7bSEED42sUzKJ52I9U9nL_kAjmwneqfxOUuflk3Z3Nw9VVSY_h1G5TPIghm2FwNMfCVHyiXVcjHZ4lZ5-rKk5SPjkLiHijIOE5h307rg_wEt17Lw94bPOnkKjXf2iamfWMPPEuJ0j5jaPFp1yjk-r2NVJfWXv0q2RSqMO_zKnJC9fhqwDLOlVxkUgBtaiA3m9hfGk9Wx9gUtK82CU1qAJfHb49o"/>
+<div class="absolute -bottom-1 -right-1 size-4 bg-card-dark rounded-full flex items-center justify-center">
+<div class="size-2.5 rounded-full bg-emerald-500"></div>
+</div>
+</div>
+<div>
+<p class="text-white text-sm font-medium group-hover:text-primary transition-colors">Wade Warren</p>
+<p class="text-slate-500 text-xs">Frontend Lead</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-white font-mono text-sm">84</p>
+<p class="text-slate-500 text-[10px]">Commits</p>
+</div>
+</div>
+<div class="h-px bg-slate-800 w-full"></div>
+<!-- User 3 -->
+<div class="flex items-center justify-between group cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="Avatar" class="size-10 rounded-full border border-slate-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGuP8VivbMISM7IEVY3ErbvmVY7wEG76NJhAgom0YUeYakQuAVAdLf5v59-YfirkVnXvxtNw0mGcMkftrXW1p8Xh4GxLnKhKd2zUu9rAzgXnQP1ENCd_1OOgG4lqKck7toRcCRyaSy82CGzcKCsF4Jh9JorJsu9m08rSKoH-D8X418qr1n7KGF4NHzgK4exWEAwsfUrLnbEGklGMG340IQNAkQvC5nQFPbZZmbLMh0PxSaDi16XbeubNZqLjU_OF0ebxGOFXIlpNM"/>
+<div class="absolute -bottom-1 -right-1 size-4 bg-card-dark rounded-full flex items-center justify-center">
+<div class="size-2.5 rounded-full bg-yellow-500"></div>
+</div>
+</div>
+<div>
+<p class="text-white text-sm font-medium group-hover:text-primary transition-colors">Robert Fox</p>
+<p class="text-slate-500 text-xs">DevOps Engineer</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-white font-mono text-sm">72</p>
+<p class="text-slate-500 text-[10px]">Commits</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Alerts / Activity Log -->
+<div class="glass-panel rounded-xl p-6 border border-slate-700/50 shadow-lg">
+<h3 class="text-white font-display text-lg font-semibold mb-4">Live Alerts</h3>
+<div class="flex flex-col gap-3">
+<div class="flex gap-3 p-3 rounded-lg bg-card-dark hover:bg-slate-800 transition-colors border border-slate-800">
+<div class="mt-0.5 text-accent-cyan">
+<span class="material-symbols-outlined text-lg">deployed_code</span>
+</div>
+<div>
+<p class="text-sm text-slate-300"><span class="text-white font-medium">Production</span> deployed successfully.</p>
+<p class="text-xs text-slate-500 mt-1">2 mins ago</p>
+</div>
+</div>
+<div class="flex gap-3 p-3 rounded-lg bg-card-dark hover:bg-slate-800 transition-colors border border-slate-800">
+<div class="mt-0.5 text-orange-400">
+<span class="material-symbols-outlined text-lg">warning</span>
+</div>
+<div>
+<p class="text-sm text-slate-300">High memory usage on <span class="text-white font-medium">Server-04</span>.</p>
+<p class="text-xs text-slate-500 mt-1">15 mins ago</p>
+</div>
+</div>
+<div class="flex gap-3 p-3 rounded-lg bg-card-dark hover:bg-slate-800 transition-colors border border-slate-800">
+<div class="mt-0.5 text-primary">
+<span class="material-symbols-outlined text-lg">comment</span>
+</div>
+<div>
+<p class="text-sm text-slate-300">New comment on <span class="text-white font-medium">PR #402</span>.</p>
+<p class="text-xs text-slate-500 mt-1">1 hour ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
